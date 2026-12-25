@@ -289,6 +289,28 @@ label {
   border: 0;
 }
 
+.scanner-grid {
+  align-items: start;
+}
+
+.scanner-grid .card {
+  margin-bottom: 0;
+}
+
+.scanner-widget {
+  min-height: 305px;
+}
+
+.scanner-widget iframe {
+  width: 100%;
+  border: 0;
+}
+
+.scanner-widget a {
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .crypto-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

@@ -191,42 +191,22 @@
 
       <div class="section-heading">
         <h2>Stock Scanner</h2>
-        <p>Discover market movements using verified data</p>
+        <p>Indian stock screens · TradingView data may be delayed</p>
       </div>
 
-      <div class="dashboard-grid">
-
-        <div class="card">
-          <h3>Top Gainers</h3>
-          <p>Waiting for market data.</p>
-        </div>
-
-        <div class="card">
-          <h3>Top Losers</h3>
-          <p>Waiting for market data.</p>
-        </div>
-
-        <div class="card">
-          <h3>Unusual Volume</h3>
-          <p>Waiting for market data.</p>
-        </div>
-
-        <div class="card">
-          <h3>52 Week High</h3>
-          <p>Waiting for market data.</p>
-        </div>
-
-        <div class="card">
-          <h3>52 Week Low</h3>
-          <p>Waiting for market data.</p>
-        </div>
-
+      <div class="dashboard-grid scanner-grid">
+        <div class="card"><h3>Top Gainers</h3><div data-stock-screen="top_gainers"></div></div>
+        <div class="card"><h3>Top Losers</h3><div data-stock-screen="top_losers"></div></div>
+        <div class="card"><h3>Unusual Volume</h3><div data-stock-screen="unusual_volume"></div></div>
+        <div class="card"><h3>52 Week High</h3><div data-stock-screen="above_52wk_high"></div></div>
+        <div class="card"><h3>52 Week Low</h3><div data-stock-screen="below_52wk_low"></div></div>
         <div class="card">
           <h3>Breakouts</h3>
-          <p>Waiting for verified historical data.</p>
+          <p>All-time high screen</p>
+          <div data-stock-screen="ath"></div>
         </div>
-
       </div>
+      <p class="muted">Screens are supplied by TradingView. Results depend on exchange availability and may be delayed.</p>
 
     </section>
 
@@ -405,6 +385,7 @@
   <!-- JAVASCRIPT -->
   <script src="script.js"></script>
   <script src="market-widgets.js"></script>
+  <script src="stock-scanner.js"></script>
   <script src="crypto-market.js"></script>
 
 </body>
