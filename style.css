@@ -275,6 +275,20 @@ label {
   color: var(--muted);
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.market-widget {
+  min-height: 430px;
+  margin-top: 12px;
+}
+
+.market-widget iframe {
+  width: 100%;
+  border: 0;
+}
+
 .crypto-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

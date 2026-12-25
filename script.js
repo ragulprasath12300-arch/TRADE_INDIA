@@ -37,7 +37,7 @@ document.getElementById("marketDate").textContent =
   });
 
 function showStatus(message) {
-  ["marketStatus", "marketStatusMarket"].forEach(id => {
+  ["marketStatusMarket"].forEach(id => {
     const element = document.getElementById(id);
     if (element) element.textContent = message;
   });
@@ -80,8 +80,8 @@ function renderStocks(filter = "") {
       <td>${stock.name}</td>
       <td>${stock.symbol}</td>
       <td>${money(stock.ltp)}</td>
-      <td>${Number(stock.changePercent).toFixed(2)}%</td>
-      <td>${Number(stock.volume).toLocaleString("en-IN")}</td>
+      <td>${stock.changePercent == null ? "—" : Number(stock.changePercent).toFixed(2) + "%"}</td>
+      <td>${stock.volume == null ? "—" : Number(stock.volume).toLocaleString("en-IN")}</td>
       <td>${stock.status}</td>
       <td>
         <button class="primary"
@@ -94,10 +94,12 @@ function renderStocks(filter = "") {
 }
 
 async function loadLiveMarketData() {
-  showStatus("Connecting to authorized market data provider...");
+  if (loadLiveMarketData.pending) return;
+  loadLiveMarketData.pending = true;
+  showStatus("Checking Upstox stock API…");
 
   try {
-    const symbols = stocks.map(s => s.symbol).join(",");
+    const symbols = [...stocks.map(s => s.symbol), "NIFTY", "SENSEX", "BANKNIFTY"].join(",");
 
     const response = await fetch(
       `/api/market?symbols=${encodeURIComponent(symbols)}`
@@ -113,30 +115,59 @@ async function loadLiveMarketData() {
       throw new Error("Invalid market data response");
     }
 
-    marketStocks = result.data.map(item => ({
+    marketStocks = result.data.filter(item => stocks.some(s => s.symbol === item.symbol)).map(item => ({
       name: item.name || item.symbol,
       symbol: item.symbol,
       ltp: Number(item.ltp),
-      change: Number(item.change),
-      changePercent: Number(item.changePercent),
-      volume: Number(item.volume),
+      change: item.change == null ? null : Number(item.change),
+      changePercent: item.changePercent == null ? null : Number(item.changePercent),
+      volume: item.volume == null ? null : Number(item.volume),
       timestamp: item.timestamp,
-      status: "LIVE"
+      status: "Upstox quote"
     }));
 
     renderStocks(document.getElementById("stockSearch")?.value || "");
-
-    showStatus("LIVE • Provider data received");
+    renderWatchlist();
+    const indexMap = {
+      NIFTY: ["niftyPrice", "niftyChange"],
+      SENSEX: ["sensexPrice", "sensexChange"],
+      BANKNIFTY: ["bankNiftyPrice", "bankNiftyChange"]
+    };
+    let indexCount = 0;
+    for (const item of result.data) {
+      const ids = indexMap[item.symbol];
+      if (!ids) continue;
+      indexCount++;
+      document.getElementById(ids[0]).textContent = Number(item.ltp).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      document.getElementById(ids[1]).textContent = item.changePercent == null
+        ? "Change unavailable" : Number(item.changePercent).toFixed(2) + "%";
+    }
+    document.getElementById("indexCards").hidden = indexCount === 0;
+    const movers = marketStocks.filter(s => s.changePercent !== null && Number.isFinite(s.changePercent));
+    const ranked = [...movers].sort((a, b) => b.changePercent - a.changePercent);
+    const gain = ranked.find(s => s.changePercent > 0);
+    const loss = [...ranked].reverse().find(s => s.changePercent < 0);
+    document.getElementById("topGainers").textContent = gain ? gain.symbol + " +" + gain.changePercent.toFixed(2) + "%" : "No gainers in tracked stocks";
+    document.getElementById("topLosers").textContent = loss ? loss.symbol + " " + loss.changePercent.toFixed(2) + "%" : "No losers in tracked stocks";
+    document.getElementById("marketMood").textContent = movers.length
+      ? movers.filter(s => s.changePercent > 0).length + " of " + movers.length + " tracked stocks up"
+      : "Change data unavailable";
+    document.getElementById("marketBreadth").hidden = !movers.length;
+    showStatus("Upstox stock API connected · Quotes received");
 
   } catch (error) {
     marketStocks = [];
     renderStocks();
-
-    showStatus("LIVE DATA UNAVAILABLE • " + error.message);
+    renderWatchlist();
+    showStatus(error.message + " · TradingView display remains available above.");
+    document.getElementById("indexCards").hidden = true;
+    document.getElementById("marketBreadth").hidden = true;
 
     document.getElementById("niftyPrice").textContent = "—";
     document.getElementById("sensexPrice").textContent = "—";
     document.getElementById("bankNiftyPrice").textContent = "—";
+  } finally {
+    loadLiveMarketData.pending = false;
   }
 }
 
@@ -314,3 +345,6 @@ if (window.Chart) {
 renderStocks();
 renderWatchlist();
 loadLiveMarketData();
+setInterval(() => {
+  if (!document.hidden) void loadLiveMarketData();
+}, 30000);

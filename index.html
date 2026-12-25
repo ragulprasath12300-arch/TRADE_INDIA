@@ -71,17 +71,12 @@
       </div>
 
       <div class="card">
-        <h3>Market Data Connection</h3>
-        <p id="marketStatus">
-          Market data provider not configured
-        </p>
-        <small>
-          Prices will appear only after an authorized live-data
-          provider is connected.
-        </small>
+        <h3>Indian Market Quotes</h3>
+        <p>TradingView displays exchange quotes with its available data delay.</p>
+        <div class="market-widget" data-market-widget></div>
       </div>
 
-      <div class="dashboard-grid">
+      <div class="dashboard-grid" id="indexCards" hidden>
 
         <div class="card market-card">
           <h3>NIFTY 50</h3>
@@ -103,7 +98,7 @@
 
       </div>
 
-      <div class="card chart-card">
+      <div class="card chart-card" id="marketHistoryCard" hidden>
         <h3>Market Movement</h3>
         <p>Verified market price history will appear here.</p>
         <div class="chart-container">
@@ -118,7 +113,7 @@
         <small class="muted">Source: Coinbase Exchange public ticker. Prices reflect the last trade on Coinbase.</small>
       </div>
 
-      <div class="dashboard-grid">
+      <div class="dashboard-grid" id="marketBreadth" hidden>
 
         <div class="card">
           <h3>Top Gainers</h3>
@@ -145,12 +140,16 @@
 
       <div class="section-heading">
         <h2>Market Watch</h2>
-        <p>Live NSE and BSE stock prices</p>
+        <p>NSE and BSE quotes</p>
+      </div>
+
+      <div class="card">
+        <div class="market-widget" data-market-widget></div>
       </div>
 
       <div class="card">
         <p id="marketStatusMarket">
-          Live data connection not configured
+          Checking stock API connection…
         </p>
 
         <input
@@ -405,6 +404,7 @@
 
   <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+  <script src="market-widgets.js"></script>
   <script src="crypto-market.js"></script>
 
 </body>
