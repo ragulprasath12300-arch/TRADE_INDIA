@@ -275,6 +275,31 @@ label {
   color: var(--muted);
 }
 
+.crypto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.crypto-quote {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.crypto-price {
+  color: var(--green);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.crypto-quote small {
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .sidebar {
     width: 190px;

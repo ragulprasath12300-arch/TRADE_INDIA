@@ -111,6 +111,13 @@
         </div>
       </div>
 
+      <div class="card" id="cryptoMarket" aria-labelledby="cryptoHeading">
+        <h3 id="cryptoHeading">Live Crypto Market · USD</h3>
+        <p id="cryptoStatus" role="status">Connecting to Coinbase Exchange…</p>
+        <div class="crypto-grid" id="cryptoQuotes"></div>
+        <small class="muted">Source: Coinbase Exchange public ticker. Prices reflect the last trade on Coinbase.</small>
+      </div>
+
       <div class="dashboard-grid">
 
         <div class="card">
@@ -398,6 +405,7 @@
 
   <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+  <script src="crypto-market.js"></script>
 
 </body>
 </html>
