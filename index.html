@@ -3,230 +3,401 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trade Intelligence India</title>
+
+  <title>TRADE INTELLIGENCE INDIA</title>
+
+  <meta name="description"
+    content="Indian stock market intelligence, research and educational platform.">
+
   <link rel="stylesheet" href="style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
-<div class="app">
-
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <h2>◈ TRADE<span>X</span></h2>
-    <p class="small">INDIAN MARKET INTELLIGENCE</p>
+    <div class="brand">
+      <h2>TRADE</h2>
+      <p>INTELLIGENCE INDIA</p>
+    </div>
 
     <nav>
-      <button class="nav active" data-page="dashboard">▦ Dashboard</button>
-      <button class="nav" data-page="stocks">◈ Stock Scanner</button>
-      <button class="nav" data-page="analysis">⌕ Stock Analysis</button>
-      <button class="nav" data-page="compare">⇄ Compare Stocks</button>
-      <button class="nav" data-page="watchlist">☆ Watchlist</button>
-      <button class="nav" data-page="learn">▤ Learn Trading</button>
-      <button class="nav" data-page="risk">◎ Risk Calculator</button>
+      <button class="nav active" data-page="dashboard">Dashboard</button>
+      <button class="nav" data-page="market">Market Watch</button>
+      <button class="nav" data-page="scanner">Stock Scanner</button>
+      <button class="nav" data-page="analysis">Stock Analysis</button>
+      <button class="nav" data-page="compare">Compare Stocks</button>
+      <button class="nav" data-page="watchlist">My Watchlist</button>
+      <button class="nav" data-page="learning">Learning Center</button>
+      <button class="nav" data-page="risk">Risk Calculator</button>
     </nav>
 
-    <div class="sidebar-bottom">
-      <p>INDIA • NSE / BSE</p>
-      <p>Research & Education Platform</p>
+    <div class="sidebar-footer">
+      <p>Indian Market Intelligence</p>
+      <small>Educational Research Platform</small>
     </div>
   </aside>
 
-  <main class="main">
 
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
     <header class="topbar">
       <div>
-        <h3>Market Intelligence</h3>
-        <p id="marketDate">Indian Stock Market</p>
+        <h1>TRADE INTELLIGENCE INDIA</h1>
+        <p>Indian Stock Market Research Platform</p>
       </div>
 
-      <div class="top-actions">
-        <span class="status">● DATA DEMO</span>
+      <div class="top-controls">
         <select id="mode">
           <option value="beginner">Beginner Mode</option>
           <option value="advanced">Advanced Mode</option>
         </select>
+
+        <span id="marketDate"></span>
       </div>
     </header>
 
-    <section id="dashboard" class="page active-page">
 
-      <div class="welcome">
-        <div>
-          <p class="eyebrow">TRADE INTELLIGENCE INDIA</p>
-          <h1>Understand the market.<br><span>Analyse smarter.</span></h1>
-          <p>Indian stock market research made simple for everyone.</p>
-        </div>
-        <div class="welcome-icon">₹</div>
-      </div>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active-page">
 
       <div class="section-heading">
         <h2>Market Overview</h2>
-        <span class="muted">Illustrative demo values</span>
-      </div>
-
-      <div class="market-grid">
-        <div class="card">
-          <p>NIFTY 50</p>
-          <h2>24,850.00</h2>
-          <span class="positive">+0.65%</span>
-        </div>
-        <div class="card">
-          <p>SENSEX</p>
-          <h2>81,250.00</h2>
-          <span class="positive">+0.42%</span>
-        </div>
-        <div class="card">
-          <p>BANK NIFTY</p>
-          <h2>56,420.00</h2>
-          <span class="negative">-0.21%</span>
-        </div>
-        <div class="card">
-          <p>INDIA VIX</p>
-          <h2>14.25</h2>
-          <span class="muted">Demo value</span>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <h2>Market Trend</h2>
-      </div>
-
-      <div class="card chart-card">
-        <div class="chart-header">
-          <div>
-            <h3>NIFTY 50</h3>
-            <p class="muted">Illustrative chart data</p>
-          </div>
-          <span class="positive">+0.65%</span>
-        </div>
-        <canvas id="marketChart"></canvas>
-      </div>
-
-      <div class="section-heading">
-        <h2>Market Opportunities</h2>
-      </div>
-
-      <div class="market-grid">
-        <div class="card">
-          <h3>Top Gainers</h3>
-          <p class="positive">Demo scanner</p>
-          <p>Live provider required</p>
-        </div>
-        <div class="card">
-          <h3>Top Losers</h3>
-          <p class="negative">Demo scanner</p>
-          <p>Live provider required</p>
-        </div>
-        <div class="card">
-          <h3>Strong Fundamentals</h3>
-          <p>Company research</p>
-          <p>Data connection required</p>
-        </div>
-        <div class="card">
-          <h3>Volume Breakouts</h3>
-          <p>Volume analysis</p>
-          <p>Data connection required</p>
-        </div>
+        <p>Indian equity market dashboard</p>
       </div>
 
       <div class="card">
-        <h3>Beginner Tip</h3>
-        <p>Before analysing a stock, understand what the company does, how it earns money and whether its business is growing.</p>
-        <button class="primary" onclick="navigate('learn')">Start Learning →</button>
+        <h3>Market Data Connection</h3>
+        <p id="marketStatus">
+          Market data provider not configured
+        </p>
+        <small>
+          Prices will appear only after an authorized live-data
+          provider is connected.
+        </small>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="card market-card">
+          <h3>NIFTY 50</h3>
+          <h2 id="niftyPrice">—</h2>
+          <p id="niftyChange">Data unavailable</p>
+        </div>
+
+        <div class="card market-card">
+          <h3>SENSEX</h3>
+          <h2 id="sensexPrice">—</h2>
+          <p id="sensexChange">Data unavailable</p>
+        </div>
+
+        <div class="card market-card">
+          <h3>BANK NIFTY</h3>
+          <h2 id="bankNiftyPrice">—</h2>
+          <p id="bankNiftyChange">Data unavailable</p>
+        </div>
+
+      </div>
+
+      <div class="card chart-card">
+        <h3>Market Movement</h3>
+        <p>Verified market price history will appear here.</p>
+        <div class="chart-container">
+          <canvas id="marketChart"></canvas>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="card">
+          <h3>Top Gainers</h3>
+          <p id="topGainers">Market data unavailable</p>
+        </div>
+
+        <div class="card">
+          <h3>Top Losers</h3>
+          <p id="topLosers">Market data unavailable</p>
+        </div>
+
+        <div class="card">
+          <h3>Market Mood</h3>
+          <p id="marketMood">Insufficient verified data</p>
+        </div>
+
       </div>
 
     </section>
 
-    <section id="stocks" class="page">
-      <div class="page-title">
-        <h1>Stock Scanner</h1>
-        <p>Discover stocks using research filters.</p>
+
+    <!-- MARKET WATCH -->
+    <section id="market" class="page">
+
+      <div class="section-heading">
+        <h2>Market Watch</h2>
+        <p>Live NSE and BSE stock prices</p>
       </div>
 
-      <input id="stockSearch" placeholder="Search stock name or symbol...">
+      <div class="card">
+        <p id="marketStatusMarket">
+          Live data connection not configured
+        </p>
 
-      <div class="card table-card">
-        <table>
-          <thead>
-            <tr><th>Company</th><th>Symbol</th><th>Status</th><th>Analysis</th></tr>
-          </thead>
-          <tbody id="stockTable"></tbody>
-        </table>
+        <input
+          type="text"
+          id="stockSearch"
+          placeholder="Search company or stock symbol..."
+        >
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Symbol</th>
+                <th>Price</th>
+                <th>Change %</th>
+                <th>Volume</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="stockTable">
+              <tr>
+                <td colspan="7">
+                  Waiting for authorized market data connection.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+
     </section>
 
+
+    <!-- STOCK SCANNER -->
+    <section id="scanner" class="page">
+
+      <div class="section-heading">
+        <h2>Stock Scanner</h2>
+        <p>Discover market movements using verified data</p>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <div class="card">
+          <h3>Top Gainers</h3>
+          <p>Waiting for market data.</p>
+        </div>
+
+        <div class="card">
+          <h3>Top Losers</h3>
+          <p>Waiting for market data.</p>
+        </div>
+
+        <div class="card">
+          <h3>Unusual Volume</h3>
+          <p>Waiting for market data.</p>
+        </div>
+
+        <div class="card">
+          <h3>52 Week High</h3>
+          <p>Waiting for market data.</p>
+        </div>
+
+        <div class="card">
+          <h3>52 Week Low</h3>
+          <p>Waiting for market data.</p>
+        </div>
+
+        <div class="card">
+          <h3>Breakouts</h3>
+          <p>Waiting for verified historical data.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STOCK ANALYSIS -->
     <section id="analysis" class="page">
-      <div class="page-title">
-        <h1>Stock Analysis</h1>
-        <p>Understand a company from basic to advanced.</p>
+
+      <div class="section-heading">
+        <h2>Stock Intelligence</h2>
+        <p>Fundamental and technical research</p>
       </div>
 
-      <input id="analysisSearch" placeholder="Enter stock symbol (e.g. RELIANCE)">
-      <button class="primary" onclick="analyseStock()">Analyse Stock</button>
+      <div class="card">
 
-      <div id="analysisResult" class="card result">
-        <h3>Company Analysis</h3>
-        <p>Search a stock to view its analysis.</p>
-        <p class="muted">Real company data integration required.</p>
+        <label for="analysisSearch">Stock Symbol</label>
+
+        <input
+          type="text"
+          id="analysisSearch"
+          placeholder="Example: RELIANCE"
+        >
+
+        <button class="primary" onclick="analyseStock()">
+          Analyse Stock
+        </button>
+
       </div>
+
+      <div class="card" id="analysisResult">
+        <h3>Stock Analysis</h3>
+        <p>Enter a symbol to begin research.</p>
+      </div>
+
     </section>
 
+
+    <!-- COMPARE STOCKS -->
     <section id="compare" class="page">
-      <div class="page-title">
-        <h1>Compare Stocks</h1>
-        <p>Compare company fundamentals and performance.</p>
+
+      <div class="section-heading">
+        <h2>Compare Stocks</h2>
+        <p>Compare company fundamentals and performance</p>
       </div>
-      <input id="compareOne" placeholder="First stock symbol">
-      <input id="compareTwo" placeholder="Second stock symbol">
-      <button class="primary" onclick="compareStocks()">Compare</button>
-      <div id="comparison" class="card"></div>
+
+      <div class="card">
+
+        <label for="compareOne">First Stock</label>
+        <input
+          type="text"
+          id="compareOne"
+          placeholder="RELIANCE"
+        >
+
+        <label for="compareTwo">Second Stock</label>
+        <input
+          type="text"
+          id="compareTwo"
+          placeholder="TCS"
+        >
+
+        <button class="primary" onclick="compareStocks()">
+          Compare
+        </button>
+
+      </div>
+
+      <div class="card" id="comparison">
+        <p>Verified company data required for comparison.</p>
+      </div>
+
     </section>
 
+
+    <!-- WATCHLIST -->
     <section id="watchlist" class="page">
-      <div class="page-title">
-        <h1>My Watchlist</h1>
-        <p>Keep track of stocks you want to research.</p>
+
+      <div class="section-heading">
+        <h2>My Watchlist</h2>
+        <p>Track selected stocks</p>
       </div>
-      <input id="watchInput" placeholder="Enter stock symbol">
-      <button class="primary" onclick="addWatch()">Add Stock</button>
+
+      <div class="card">
+
+        <input
+          type="text"
+          id="watchInput"
+          placeholder="Enter stock symbol"
+        >
+
+        <button class="primary" onclick="addWatch()">
+          Add Stock
+        </button>
+
+      </div>
+
       <div id="watchItems"></div>
+
     </section>
 
-    <section id="learn" class="page">
-      <div class="page-title">
-        <h1>Learn Stock Market</h1>
-        <p>Start from zero. Learn one concept at a time.</p>
+
+    <!-- LEARNING CENTER -->
+    <section id="learning" class="page">
+
+      <div class="section-heading">
+        <h2>Learning Center</h2>
+        <p>Learn stock market concepts from basics</p>
       </div>
-      <div id="lessons" class="market-grid"></div>
+
+      <div id="lessons" class="dashboard-grid"></div>
+
     </section>
 
+
+    <!-- RISK CALCULATOR -->
     <section id="risk" class="page">
-      <div class="page-title">
-        <h1>Risk Calculator</h1>
-        <p>Understand how much you could potentially lose in a hypothetical trade.</p>
+
+      <div class="section-heading">
+        <h2>Risk Calculator</h2>
+        <p>Educational hypothetical risk calculations</p>
       </div>
-      <div class="card calculator">
-        <label>Hypothetical Capital (₹)</label>
-        <input id="capital" type="number" value="10000">
-        <label>Risk Percentage (%)</label>
-        <input id="riskPercent" type="number" value="1" step="0.1">
-        <label>Entry Price (₹)</label>
-        <input id="entry" type="number" value="250">
-        <label>Stop Loss Price (₹)</label>
-        <input id="stop" type="number" value="245">
-        <button class="primary" onclick="calculateRisk()">Calculate Risk</button>
-        <div id="riskResult"></div>
+
+      <div class="card">
+
+        <label for="capital">Capital (₹)</label>
+        <input
+          type="number"
+          id="capital"
+          placeholder="Example: 10000"
+        >
+
+        <label for="riskPercent">Risk Percentage (%)</label>
+        <input
+          type="number"
+          id="riskPercent"
+          placeholder="Example: 1"
+        >
+
+        <label for="entry">Entry Price (₹)</label>
+        <input
+          type="number"
+          id="entry"
+          placeholder="Example: 500"
+        >
+
+        <label for="stop">Stop Loss (₹)</label>
+        <input
+          type="number"
+          id="stop"
+          placeholder="Example: 490"
+        >
+
+        <button class="primary" onclick="calculateRisk()">
+          Calculate Risk
+        </button>
+
       </div>
+
+      <div class="card" id="riskResult"></div>
+
     </section>
 
-    <footer>
-      Trade Intelligence India • Educational Research Platform
-      <p>Demo data is not live market data or investment advice.</p>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>TRADE INTELLIGENCE INDIA</p>
+      <small>
+        Educational research platform.
+        Market data availability depends on provider access and licensing.
+        No guaranteed returns or investment recommendations.
+      </small>
     </footer>
 
   </main>
-</div>
 
-<script src="script.js"></script>
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
 </body>
 </html>
